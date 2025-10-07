@@ -28,22 +28,12 @@ const rakes: Rake[] = [
     eta: "14:30 Today",
     progress: 65,
   },
-  {
-    id: "RK-2402",
-    lat: 19.0,
-    lng: 72.8,
-    status: "delayed",
-    origin: "Rourkela",
-    destination: "Mumbai",
-    cargo: "Steel Plates - 1,800 tons",
-    eta: "18:45 Today",
-    progress: 42,
-  },
+ 
   {
     id: "RK-2403",
     lat: 22.5,
     lng: 88.3,
-    status: "on-time",
+    status: "delayed",
     origin: "Durgapur",
     destination: "Kolkata",
     cargo: "Steel Rods - 2,100 tons",
@@ -75,15 +65,38 @@ const rakes: Rake[] = [
 ]
 
 function convertCoorToXY(lat: number, lng: number, width: number, height: number) {
-  const minLat = 6.5;
+   const minLat = 6.5;
   const maxLat = 37.1;
-  const minLng = 68.7;
-  const maxLng = 97.25;
+  const minLng = 70.0;
+  const maxLng = 97.0;
 
-  const x = ((lng - minLng) / (maxLng - minLng)) * width;
-  const y = ((maxLat - lat) / (maxLat - minLat)) * height;
-  
-  return {x, y};
+  // Compute ratios
+  const latRatio = (maxLat - minLat) / (maxLng - minLng);
+  const mapRatio = height / width;
+
+  // Adjust latitude scaling if SVG is taller than geographic ratio
+  let yOffset = 0;
+  let effectiveHeight = height;
+  if (mapRatio > latRatio) {
+    // SVG is taller → add top/bottom margins
+    effectiveHeight = width * latRatio;
+    yOffset = (height - effectiveHeight) / 2;
+  }
+
+  // Adjust longitude scaling if SVG is wider
+  let xOffset = 0;
+  let effectiveWidth = width;
+  if (mapRatio < latRatio) {
+    // SVG is wider → add left/right margins
+    effectiveWidth = height / latRatio;
+    xOffset = (width - effectiveWidth) / 2;
+  }
+
+  // Normalize lat/lng → pixel coordinates
+  const x = ((lng - minLng) / (maxLng - minLng)) * effectiveWidth + xOffset;
+  const y = ((maxLat - lat) / (maxLat - minLat)) * effectiveHeight + yOffset;
+
+  return { x, y };
 }
 
 export function RakeMap() {
@@ -133,41 +146,60 @@ export function RakeMap() {
         <img ref={imageRef} src="/in-07.svg" className="w-full h-full object-contain" alt="Indian Map" />
 
           {/* Route lines */}
-          {/* <svg className="absolute w-full h-full">
+         <svg className="absolute w-full h-full">
             <line x1="300" y1="250" x2="450" y2="150" stroke="rgb(59, 130, 246)" strokeWidth="1" opacity="0.2" />
             <line x1="280" y1="280" x2="380" y2="380" stroke="rgb(59, 130, 246)" strokeWidth="1" opacity="0.2" />
             <line x1="320" y1="300" x2="480" y2="320" stroke="rgb(59, 130, 246)" strokeWidth="1" opacity="0.2" /> */
-          }
+          </svg>
 
             
             {/* Rake markers */}
-            {imageSize.width > 0 && rakes.map((rake) => {
-              const { x, y } = convertCoorToXY(rake.lat, rake.lng, imageSize.width, imageSize.height)
+            { imageSize.width>0 &&   rakes.map((rake) => {
+  if (!imageRef.current) return null;
 
-              const adjustedX = x + paddingX
-              const adjustedY = y + paddingY
+  const img = imageRef.current;
+  const naturalWidth = img.naturalWidth;
+  const naturalHeight = img.naturalHeight;
+  const { width, height } = img.getBoundingClientRect();
 
-            return (
-              <div
-                key={rake.id}
-                className="absolute cursor-pointer"
-                style={{ left: adjustedX, top: adjustedY, transform: "translate(-50%, -50%)" }}
-                onClick={() => setSelectedRake(rake)}
-              >
-                <div
-                  className="w-4 h-4 rounded-full animate-ping absolute"
-                  style={{ backgroundColor: getStatusColor(rake.status), opacity: 0.3 }}
-                />
-                <div
-                  className="w-3 h-3 rounded-full relative"
-                  style={{ backgroundColor: getStatusColor(rake.status) }}
-                />
-                <span className="text-[10px] sm:text-xs absolute left-5 top-0 text-foreground whitespace-nowrap">
-                  {rake.id}
-                </span>
-              </div>
-            )
-            })}
+  // Compute how the map is scaled and centered
+  const scale = Math.min(width / naturalWidth, height / naturalHeight);
+  const offsetX = (width - naturalWidth * scale) / 2;
+  const offsetY = (height - naturalHeight * scale) / 2;
+
+  // Convert lat/lng to natural image coordinates
+  const { x, y } = convertCoorToXY(rake.lat, rake.lng, naturalWidth, naturalHeight);
+
+  // Apply scaling and centering offsets
+  const adjustedX = x * scale + offsetX;
+  const adjustedY = y * scale + offsetY;
+
+  return (
+    <div
+      key={rake.id}
+      className="absolute cursor-pointer"
+      style={{
+        left: adjustedX,
+        top: adjustedY,
+        transform: "translate(-50%, -50%)",
+      }}
+      onClick={() => setSelectedRake(rake)}
+    >
+      <div
+        className="w-4 h-4 rounded-full animate-ping absolute"
+        style={{ backgroundColor: getStatusColor(rake.status), opacity: 0.3 }}
+      />
+      <div
+        className="w-3 h-3 rounded-full relative"
+        style={{ backgroundColor: getStatusColor(rake.status) }}
+      />
+      <span className="text-[10px] sm:text-xs absolute left-5 top-0 text-foreground whitespace-nowrap">
+        {rake.id}
+      </span>
+    </div>
+  );
+})}
+
 
             
         {/* Legend */}

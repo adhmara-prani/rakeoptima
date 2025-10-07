@@ -1,5 +1,5 @@
 "use client"
-
+import { usePathname } from "next/navigation"
 import { useState } from "react"
 import { useRouter } from "next/navigation"
 import { Button } from "@/components/ui/button"
@@ -10,11 +10,13 @@ import { Bell, Settings, User, LogOut, Menu, X } from "lucide-react"
 export function DashboardHeader() {
   const router = useRouter()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const pathname= usePathname()
 
   const handleLogout = () => {
     sessionStorage.clear()
     router.push("/")
   }
+  const isActive= (path:string)=>pathname===path
 
   return (
     <header className="border-b border-border bg-card/50 backdrop-blur-sm sticky top-0 z-50">
@@ -23,13 +25,22 @@ export function DashboardHeader() {
           <RakeOptimaLogo />
 
           <nav className="hidden md:flex items-center gap-2">
-            <Button variant="ghost" size="sm" onClick={() => router.push("/dashboard")}>
+            <Button variant={isActive("/dashboard")?"default":"ghost"} 
+            size="sm"
+            className={isActive("/dashboard")?"bg-red-500 text-white hover:bg-red-600":""}
+             onClick={() => router.push("/dashboard")}>
               Dashboard
             </Button>
-            <Button variant="ghost" size="sm" onClick={() => router.push("/rake-planning")}>
+            <Button variant={isActive("/rake-planning")?"default":"ghost"} 
+             size="sm" 
+              className={isActive("/rake-planning")?"bg-red-500 text-white hover:bg-red-600":""}
+             onClick={() => router.push("/rake-planning")}>
               Rake Planning
             </Button>
-            <Button variant="ghost" size="sm" onClick={() => router.push("/sustainability")}>
+            <Button variant={isActive("/sustainability")?"default":"ghost"} 
+            size="sm" 
+            className={isActive("/sustainability")?"bg-red-500 text-white hover:bg-red-600":""}
+            onClick={() => router.push("/sustainability")}>
               Sustainability
             </Button>
           </nav>
