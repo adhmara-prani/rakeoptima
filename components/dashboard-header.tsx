@@ -43,6 +43,10 @@ export function DashboardHeader() {
             onClick={() => router.push("/sustainability")}>
               Sustainability
             </Button>
+              <Button variant="ghost" size="sm"   className={isActive("/simulation")?"bg-red-500 text-white hover:bg-red-600":""}
+            onClick={() => router.push("/simulation")}>
+              Simulation
+            </Button>
           </nav>
 
           <div className="hidden md:flex items-center gap-2">
@@ -97,6 +101,16 @@ export function DashboardHeader() {
               }}
             >
               Sustainability
+            </Button>
+              <Button
+              variant="ghost"
+              className="w-full justify-start"
+              onClick={() => {
+                router.push("/simulation")
+                setMobileMenuOpen(false)
+              }}
+            >
+              Simulation
             </Button>
             <div className="border-t border-border pt-2 mt-2 flex items-center gap-2">
               <ThemeToggle />

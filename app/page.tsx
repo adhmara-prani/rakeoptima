@@ -9,10 +9,10 @@ import { ArrowRight, BarChart3, Zap, Leaf, MapPin, TrendingUp, Shield, CheckCirc
 import { useEffect, useState } from "react"
 import Lottie from "lottie-react"
 import train from "@/public/train.json"
-
+import { useRouter } from "next/navigation"
 export default function LandingPage() {
   const [scrollY, setScrollY] = useState(0)
-
+   const router= useRouter();
   useEffect(() => {
     const handleScroll = () => setScrollY(window.scrollY)
     window.addEventListener("scroll", handleScroll)
@@ -122,6 +122,7 @@ export default function LandingPage() {
               <Button
                 size="lg"
                 className="w-full sm:w-auto bg-accent hover:bg-accent/90 text-white font-semibold text-base md:text-lg px-6 md:px-8 py-5 md:py-6 shadow-2xl shadow-accent/30 hover:shadow-accent/50 hover:scale-105 transition-all"
+                onClick={()=>router.push("/login")}
               >
                 Get Started
                 <ArrowRight className="ml-2 h-5 w-5" />

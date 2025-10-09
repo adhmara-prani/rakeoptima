@@ -1,6 +1,12 @@
+"use client"
+import {useRouter} from "next/navigation"
 export function RakeOptimaLogo() {
+    const router= useRouter();
   return (
-    <div className="flex items-center gap-3">
+    <div className="flex items-center gap-3"  onClick={() => {
+                router.push("/")
+                
+              }}>
       <div className="relative w-10 h-10">
         <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
           {/* Stylized train/rake icon */}
