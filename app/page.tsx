@@ -4,15 +4,55 @@ import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { RakeOptimaLogo } from "@/components/rakeoptima-logo"
 import { SAILLogo } from "@/components/sail-logo"
+import Lottie from "lottie-react";
 import { ThemeToggle } from "@/components/theme-toggle"
-import { ArrowRight, BarChart3, Zap, Leaf, MapPin, TrendingUp, Shield, CheckCircle2, Sparkles } from "lucide-react"
+import train from '../public/train.json';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+  DropdownMenuLabel,
+  DropdownMenuSub,
+  DropdownMenuSubTrigger,
+  DropdownMenuSubContent,
+} from "@/components/ui/dropdown-menu"
+import {
+  ArrowRight,
+  BarChart3,
+  Zap,
+  Leaf,
+  MapPin,
+  TrendingUp,
+  Shield,
+  CheckCircle2,
+  Sparkles,
+  BellRing,
+  RefreshCcw,
+  FlaskConical,
+  Users,
+  Briefcase,
+  Phone,
+  LineChart,
+  ActivitySquare,
+  SatelliteDish,
+   Menu,
+    ChevronRight,
+} from "lucide-react"
 import { useEffect, useState } from "react"
-import Lottie from "lottie-react"
-import train from "@/public/train.json"
-import { useRouter } from "next/navigation"
+import {
+  NavigationMenu,
+  NavigationMenuList,
+  NavigationMenuItem,
+  NavigationMenuTrigger,
+  NavigationMenuContent,
+  NavigationMenuLink,
+} from "@/components/ui/navigation-menu"
+
 export default function LandingPage() {
   const [scrollY, setScrollY] = useState(0)
-   const router= useRouter();
+
   useEffect(() => {
     const handleScroll = () => setScrollY(window.scrollY)
     window.addEventListener("scroll", handleScroll)
@@ -20,7 +60,7 @@ export default function LandingPage() {
   }, [])
 
   return (
-    <div className="relative min-h-screen w-full overflow-hidden bg-background">
+    <div className="relative min-h-screen w-full overflow-x-clip bg-background">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         {/* Blueprint grid overlay */}
         <div className="absolute inset-0 blueprint-grid opacity-20" />
@@ -78,7 +118,7 @@ export default function LandingPage() {
       </div>
 
       {/* Navigation */}
-      <nav className="relative z-20 border-b border-border/50 bg-background/80 backdrop-blur-md">
+      <nav className="relative z-50 overflow-visible border-b border-border/50 bg-background/80 backdrop-blur-md">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16 md:h-20">
             <div className="flex items-center gap-4 md:gap-8">
@@ -86,6 +126,253 @@ export default function LandingPage() {
               <div className="hidden sm:block h-8 w-px bg-border" />
               <SAILLogo />
             </div>
+
+            <div className="flex-1 flex justify-center align-bottom  items-center gap-4 md:gap-5">
+              <div className="hidden md:flex gap-6">
+             <NavigationMenu viewport={false} className="overflow-visible">
+                <NavigationMenuList>
+                  <NavigationMenuItem>
+                    <NavigationMenuTrigger className="text-lg md:text-xl font-semibold">About</NavigationMenuTrigger>
+                    <NavigationMenuContent className="p-3 md:p-4 bg-card text-foreground rounded-md border shadow-lg">
+                      <div className="grid grid-cols-1 gap-2 w-[260px]">
+                        <Link href="/about" legacyBehavior passHref>
+                          <NavigationMenuLink className="rounded-md border border-border/50 bg-card/50 px-3 py-2 hover:border-primary/50 transition-all">
+                            <div className="flex items-center gap-2">
+                              <Shield className="h-4 w-4 text-primary" />
+                              <span className="text-sm font-medium">Overview</span>
+                            </div>
+                          </NavigationMenuLink>
+                        </Link>
+                        <Link href="/about#mission" legacyBehavior passHref>
+                          <NavigationMenuLink className="rounded-md border border-border/50 bg-card/50 px-3 py-2 hover:border-blue-500/50 transition-all">
+                            <div className="flex items-center gap-2">
+                              <TrendingUp className="h-4 w-4 text-blue-500" />
+                              <span className="text-sm font-medium">Our Mission</span>
+                            </div>
+                          </NavigationMenuLink>
+                        </Link>
+                        <Link href="/about#team" legacyBehavior passHref>
+                          <NavigationMenuLink className="rounded-md border border-border/50 bg-card/50 px-3 py-2 hover:border-foreground/40 transition-all">
+                            <div className="flex items-center gap-2">
+                              <Users className="h-4 w-4" />
+                              <span className="text-sm font-medium">Team</span>
+                            </div>
+                          </NavigationMenuLink>
+                        </Link>
+                        <Link href="/about#partners" legacyBehavior passHref>
+                          <NavigationMenuLink className="rounded-md border border-border/50 bg-card/50 px-3 py-2 hover:border-green-500/50 transition-all">
+                            <div className="flex items-center gap-2">
+                              <MapPin className="h-4 w-4 text-green-500" />
+                              <span className="text-sm font-medium">Partners</span>
+                            </div>
+                          </NavigationMenuLink>
+                        </Link>
+                        <Link href="/about#careers" legacyBehavior passHref>
+                          <NavigationMenuLink className="rounded-md border border-border/50 bg-card/50 px-3 py-2 hover:border-accent/50 transition-all">
+                            <div className="flex items-center gap-2">
+                              <Briefcase className="h-4 w-4 text-accent" />
+                              <span className="text-sm font-medium">Careers</span>
+                            </div>
+                          </NavigationMenuLink>
+                        </Link>
+                        <Link href="/about#contact" legacyBehavior passHref>
+                          <NavigationMenuLink className="rounded-md border border-border/50 bg-card/50 px-3 py-2 hover:border-primary/50 transition-all">
+                            <div className="flex items-center gap-2">
+                              <Phone className="h-4 w-4 text-primary" />
+                              <span className="text-sm font-medium">Contact</span>
+                            </div>
+                          </NavigationMenuLink>
+                        </Link>
+                      </div>
+                    </NavigationMenuContent>
+                  </NavigationMenuItem>
+                </NavigationMenuList>
+              </NavigationMenu>
+
+              {/* Existing Services dropdown - extended with more items */}
+              <NavigationMenu viewport={false} className="overflow-visible">
+                <NavigationMenuList>
+                  <NavigationMenuItem>
+                    <NavigationMenuTrigger className="text-lg md:text-xl font-semibold">Services</NavigationMenuTrigger>
+                    <NavigationMenuContent className="p-3 md:p-4 bg-card text-foreground rounded-md border shadow-lg">
+                      <div className="grid grid-cols-1 gap-2 w-[260px]">
+                        <Link href="/rake-planning" legacyBehavior passHref>
+                          <NavigationMenuLink className="rounded-md border border-border/50 bg-card/50 px-3 py-2 hover:border-primary/50 transition-all">
+                            <div className="flex items-center gap-2">
+                              <Zap className="h-4 w-4 text-primary" />
+                              <span className="text-sm font-medium">AI Optimization</span>
+                            </div>
+                          </NavigationMenuLink>
+                        </Link>
+
+                        <Link href="/dashboard" legacyBehavior passHref>
+                          <NavigationMenuLink className="rounded-md border border-border/50 bg-card/50 px-3 py-2 hover:border-blue-500/50 transition-all">
+                            <div className="flex items-center gap-2">
+                              <BarChart3 className="h-4 w-4 text-blue-500" />
+                              <span className="text-sm font-medium">Analytics Dashboard</span>
+                            </div>
+                          </NavigationMenuLink>
+                        </Link>
+
+                        <Link href="/sustainability" legacyBehavior passHref>
+                          <NavigationMenuLink className="rounded-md border border-border/50 bg-card/50 px-3 py-2 hover:border-green-500/50 transition-all">
+                            <div className="flex items-center gap-2">
+                              <Leaf className="h-4 w-4 text-green-500" />
+                              <span className="text-sm font-medium">Sustainability</span>
+                            </div>
+                          </NavigationMenuLink>
+                        </Link>
+
+                        <Link href="/simulation" legacyBehavior passHref>
+                          <NavigationMenuLink className="rounded-md border border-border/50 bg-card/50 px-3 py-2 hover:border-accent/50 transition-all">
+                            <div className="flex items-center gap-2">
+                              <FlaskConical className="h-4 w-4 text-accent" />
+                              <span className="text-sm font-medium">Scenario Simulation</span>
+                            </div>
+                          </NavigationMenuLink>
+                        </Link>
+
+                        <Link href="/simulation" legacyBehavior passHref>
+                          <NavigationMenuLink className="rounded-md border border-border/50 bg-card/50 px-3 py-2 hover:border-red-500/50 transition-all">
+                            <div className="flex items-center gap-2">
+                              <BellRing className="h-4 w-4 text-red-500" />
+                              <span className="text-sm font-medium">Disruption Management</span>
+                            </div>
+                          </NavigationMenuLink>
+                        </Link>
+
+                        <Link href="/dashboard#tracking" legacyBehavior passHref>
+                          <NavigationMenuLink className="rounded-md border border-border/50 bg-card/50 px-3 py-2 hover:border-blue-500/50 transition-all">
+                            <div className="flex items-center gap-2">
+                              <SatelliteDish className="h-4 w-4 text-blue-500" />
+                              <span className="text-sm font-medium">Live Tracking</span>
+                            </div>
+                          </NavigationMenuLink>
+                        </Link>
+
+                        <Link href="/dashboard#costs" legacyBehavior passHref>
+                          <NavigationMenuLink className="rounded-md border border-border/50 bg-card/50 px-3 py-2 hover:border-foreground/40 transition-all">
+                            <div className="flex items-center gap-2">
+                              <LineChart className="h-4 w-4" />
+                              <span className="text-sm font-medium">Cost Analyzer</span>
+                            </div>
+                          </NavigationMenuLink>
+                        </Link>
+
+                        <Link href="/dashboard#fleet-health" legacyBehavior passHref>
+                          <NavigationMenuLink className="rounded-md border border-border/50 bg-card/50 px-3 py-2 hover:border-green-500/50 transition-all">
+                            <div className="flex items-center gap-2">
+                              <ActivitySquare className="h-4 w-4 text-green-500" />
+                              <span className="text-sm font-medium">Fleet Health</span>
+                            </div>
+                          </NavigationMenuLink>
+                        </Link>
+
+                        <Link href="/simulation#demand" legacyBehavior passHref>
+                          <NavigationMenuLink className="rounded-md border border-border/50 bg-card/50 px-3 py-2 hover:border-accent/50 transition-all">
+                            <div className="flex items-center gap-2">
+                              <TrendingUp className="h-4 w-4 text-accent" />
+                              <span className="text-sm font-medium">Demand Forecasts</span>
+                            </div>
+                          </NavigationMenuLink>
+                        </Link>
+                      </div>
+                    </NavigationMenuContent>
+                  </NavigationMenuItem>
+                </NavigationMenuList>
+              </NavigationMenu>
+            </div>
+            </div>
+ <div className="flex items-center gap-2">
+              <div className="md:hidden">
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button variant="outline" size="sm" className="h-9 px-3 bg-transparent">
+                      <Menu className="h-5 w-5" />
+                      <span className="sr-only">Open menu</span>
+                    </Button>
+                  </DropdownMenuTrigger>
+
+                  <DropdownMenuContent align="end" sideOffset={8} className="w-72">
+                    <DropdownMenuLabel className="text-sm">Menu</DropdownMenuLabel>
+                    <DropdownMenuSeparator />
+
+                    {/* Services nested submenu */}
+                    <DropdownMenuSub>
+                      <DropdownMenuSubTrigger className="justify-between">
+                        Services
+                        <ChevronRight className="size-4 opacity-70" />
+                      </DropdownMenuSubTrigger>
+                      <DropdownMenuSubContent  className="w-72 bg-card text-foreground">
+                        <DropdownMenuItem asChild>
+                          <Link href="/rake-planning">AI Optimization</Link>
+                        </DropdownMenuItem>
+                        <DropdownMenuItem asChild>
+                          <Link href="/dashboard">Analytics Dashboard</Link>
+                        </DropdownMenuItem>
+                        <DropdownMenuItem asChild>
+                          <Link href="/sustainability">Sustainability</Link>
+                        </DropdownMenuItem>
+                        <DropdownMenuItem asChild>
+                          <Link href="/simulation">Scenario Simulation</Link>
+                        </DropdownMenuItem>
+                        <DropdownMenuItem asChild>
+                          <Link href="/simulation">Dynamic Disruption Management</Link>
+                        </DropdownMenuItem>
+                        <DropdownMenuItem asChild>
+                          <Link href="/dashboard#tracking">Live Tracking</Link>
+                        </DropdownMenuItem>
+                        <DropdownMenuItem asChild>
+                          <Link href="/dashboard#costs">Cost Analyzer</Link>
+                        </DropdownMenuItem>
+                        <DropdownMenuItem asChild>
+                          <Link href="/dashboard#fleet-health">Fleet Health</Link>
+                        </DropdownMenuItem>
+                        <DropdownMenuItem asChild>
+                          <Link href="/simulation#demand">Demand Forecasts</Link>
+                        </DropdownMenuItem>
+                      </DropdownMenuSubContent>
+                    </DropdownMenuSub>
+
+                    {/* About nested submenu */}
+                    <DropdownMenuSub>
+                      <DropdownMenuSubTrigger className="justify-between">
+                        About
+                        <ChevronRight className="size-4 opacity-70" />
+                      </DropdownMenuSubTrigger>
+                      <DropdownMenuSubContent className="w-72 bg-card text-foreground">
+                        <DropdownMenuItem asChild>
+                          <Link href="/about">Overview</Link>
+                        </DropdownMenuItem>
+                        <DropdownMenuItem asChild>
+                          <Link href="/about#mission">Mission</Link>
+                        </DropdownMenuItem>
+                        <DropdownMenuItem asChild>
+                          <Link href="/about#team">Team</Link>
+                        </DropdownMenuItem>
+                        <DropdownMenuItem asChild>
+                          <Link href="/about#partners">Partners</Link>
+                        </DropdownMenuItem>
+                        <DropdownMenuItem asChild>
+                          <Link href="/about#careers">Careers</Link>
+                        </DropdownMenuItem>
+                        <DropdownMenuItem asChild>
+                          <Link href="/about#contact">Contact</Link>
+                        </DropdownMenuItem>
+                      </DropdownMenuSubContent>
+                    </DropdownMenuSub>
+
+                    <DropdownMenuSeparator />
+                    {/* Quick actions */}
+                    <DropdownMenuItem asChild>
+                      <Link href="/dashboard">Go to Dashboard</Link>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem asChild>
+                      <Link href="/login">Sign in</Link>
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              </div>
             <div className="flex items-center gap-2">
               <ThemeToggle />
               <Link href="/login">
@@ -96,6 +383,7 @@ export default function LandingPage() {
               </Link>
             </div>
           </div>
+        </div>
         </div>
       </nav>
 
@@ -122,7 +410,6 @@ export default function LandingPage() {
               <Button
                 size="lg"
                 className="w-full sm:w-auto bg-accent hover:bg-accent/90 text-white font-semibold text-base md:text-lg px-6 md:px-8 py-5 md:py-6 shadow-2xl shadow-accent/30 hover:shadow-accent/50 hover:scale-105 transition-all"
-                onClick={()=>router.push("/login")}
               >
                 Get Started
                 <ArrowRight className="ml-2 h-5 w-5" />
@@ -138,7 +425,7 @@ export default function LandingPage() {
           </div>
         </div>
 
-        <div className="mt-12 md:mt-20 relative w-full max-w-6xl mx-auto h-96 md:h-128 opacity-40 hover:opacity-60 transition-opacity duration-500">
+         <div className="mt-12 md:mt-20 relative w-full max-w-6xl mx-auto h-96 md:h-128 opacity-40 hover:opacity-60 transition-opacity duration-500">
           <div className="absolute inset-0 bg-gradient-to-r from-primary/20 via-transparent to-accent/20 blur-2xl" />
           <Lottie
     animationData={train}
@@ -327,35 +614,6 @@ export default function LandingPage() {
                   </p>
                 </div>
               </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="relative z-10 py-16 md:py-24">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-4xl mx-auto text-center relative">
-            {/* Gradient border effect */}
-            <div className="absolute inset-0 bg-gradient-to-r from-primary via-accent to-blue-500 rounded-2xl blur-xl opacity-20" />
-            <div className="relative bg-card/50 backdrop-blur-md border border-border/50 rounded-2xl p-8 md:p-12 lg:p-16 shadow-2xl">
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 md:mb-6">
-                <span className="text-foreground">Ready to</span>{" "}
-                <span className="bg-gradient-to-r from-primary via-blue-500 to-accent bg-clip-text text-transparent">
-                  Optimize?
-                </span>
-              </h2>
-              <p className="text-base md:text-lg text-muted-foreground mb-8 md:mb-10 max-w-2xl mx-auto text-pretty">
-                Join SAIL's digital transformation and experience the future of freight logistics management
-              </p>
-              <Link href="/login">
-                <Button
-                  size="lg"
-                  className="bg-accent hover:bg-accent/90 text-white font-semibold text-base md:text-lg px-8 md:px-10 py-5 md:py-6 shadow-2xl shadow-accent/30 hover:shadow-accent/50 hover:scale-105 transition-all"
-                >
-                  Access RakeOptima
-                  <ArrowRight className="ml-2 h-5 w-5" />
-                </Button>
-              </Link>
             </div>
           </div>
         </div>
