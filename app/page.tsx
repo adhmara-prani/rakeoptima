@@ -6,7 +6,9 @@ import { RakeOptimaLogo } from "@/components/rakeoptima-logo"
 import { SAILLogo } from "@/components/sail-logo"
 import Lottie from "lottie-react";
 import { ThemeToggle } from "@/components/theme-toggle"
-import train from '../public/train.json';
+import train from "../public/train.json"
+
+
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -123,8 +125,7 @@ export default function LandingPage() {
           <div className="flex items-center justify-between h-16 md:h-20">
             <div className="flex items-center gap-4 md:gap-8">
               <RakeOptimaLogo />
-              <div className="hidden sm:block h-8 w-px bg-border" />
-              <SAILLogo />
+           
             </div>
 
             <div className="flex-1 flex justify-center align-bottom  items-center gap-4 md:gap-5">
@@ -373,14 +374,16 @@ export default function LandingPage() {
                   </DropdownMenuContent>
                 </DropdownMenu>
               </div>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-4 pr-5">
               <ThemeToggle />
               <Link href="/login">
-                <Button className="bg-accent hover:bg-accent/90 text-white font-semibold shadow-lg shadow-accent/20 hover:shadow-xl hover:shadow-accent/30 transition-all hover:scale-105">
+                <Button className="bg-accent  hover:bg-accent/90 text-white font-semibold shadow-lg shadow-accent/20 hover:shadow-xl hover:shadow-accent/30 transition-all hover:scale-105 mr-8">
                   Login
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
               </Link>
+                 <div className="hidden sm:block h-8 w-px bg-border" />
+              <SAILLogo />
             </div>
           </div>
         </div>
@@ -388,42 +391,67 @@ export default function LandingPage() {
       </nav>
 
       {/* Hero Section */}
-      <section className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8 pt-12 md:pt-20 pb-16 md:pb-24">
-        <div className="max-w-4xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 mb-6 md:mb-8 animate-pulse">
-            <Sparkles className="h-4 w-4 text-primary" />
-            <span className="text-sm font-semibold text-primary">AI-Powered Logistics Platform</span>
-          </div>
+      <section className="relative z-10 w-full mx-auto px-0 sm:px-6 lg:px-0 pt-12 md:pt-20 pb-16 md:pb-24">
+         <div className="relative w-full mx-auto text-center py-16">
+  {/* Video background */}
+  <div className="absolute inset-0 w-full h-full overflow-hidden -z-10">
+    <video
+      autoPlay
+      loop
+      muted
+      className="w-full h-full object-cover opacity-55"
+    >
+      <source src="/railway.mp4" type="video/mp4" />
+      Your browser does not support the video tag.
+    </video>
+    {/* Optional overlay to improve text contrast */}
+    <div className="absolute inset-0 bg-black/20"></div>
+  </div>
 
-          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-6 md:mb-8 text-balance">
-            <span className="text-foreground">Revolutionize</span>
-            <br />
-            <span className="bg-gradient-to-r from-primary via-blue-500 to-accent bg-clip-text text-transparent animate-pulse">
-              Freight Logistics
-            </span>
-          </h1>
-          <p className="text-lg sm:text-xl md:text-2xl text-muted-foreground mb-8 md:mb-12 leading-relaxed max-w-3xl mx-auto text-pretty">
-            AI-powered rake optimization, real-time tracking, and sustainability insights for SAIL's freight operations
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/login">
-              <Button
-                size="lg"
-                className="w-full sm:w-auto bg-accent hover:bg-accent/90 text-white font-semibold text-base md:text-lg px-6 md:px-8 py-5 md:py-6 shadow-2xl shadow-accent/30 hover:shadow-accent/50 hover:scale-105 transition-all"
-              >
-                Get Started
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </Button>
-            </Link>
-            <Button
-              size="lg"
-              variant="outline"
-              className="w-full sm:w-auto border-border/50 hover:bg-card/50 text-base md:text-lg px-6 md:px-8 py-5 md:py-6 bg-transparent hover:border-primary/50 hover:scale-105 transition-all"
-            >
-              Watch Demo
-            </Button>
-          </div>
-        </div>
+  {/* Content on top of video */}
+  <div className="relative z-10">
+    <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 mb-6 md:mb-8 animate-pulse">
+      <Sparkles className="h-4 w-4 text-primary" />
+      <span className="text-sm font-semibold text-primary">
+        AI-Powered Logistics Platform
+      </span>
+    </div>
+
+    <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-6 md:mb-8 text-balance">
+      <span className="text-foreground">Revolutionize</span>
+      <br />
+      <span className="bg-gradient-to-r from-primary via-blue-500 to-accent bg-clip-text text-transparent animate-pulse">
+        Freight Logistics
+      </span>
+    </h1>
+
+    <p className="text-lg sm:text-xl md:text-2xl text-muted-foreground mb-8 md:mb-12 leading-relaxed max-w-3xl mx-auto text-pretty">
+      AI-powered rake optimization, real-time tracking, and sustainability insights for SAIL's freight operations
+    </p>
+
+    <div className="flex flex-col sm:flex-row gap-4 justify-center">
+      <Link href="/login">
+        <Button
+          size="lg"
+          className="w-full sm:w-auto bg-accent hover:bg-accent/90 text-white font-semibold text-base md:text-lg px-6 md:px-8 py-5 md:py-6 shadow-2xl shadow-accent/30 hover:shadow-accent/50 hover:scale-105 transition-all"
+        >
+          Get Started
+          <ArrowRight className="ml-2 h-5 w-5" />
+        </Button>
+      </Link>
+
+      <Button
+        size="lg"
+        variant="outline"
+        className="w-full sm:w-auto border-border/50 hover:bg-card/50 text-base md:text-lg px-6 md:px-8 py-5 md:py-6 bg-transparent hover:border-primary/50 hover:scale-105 transition-all"
+      >
+        Watch Demo
+      </Button>
+    </div>
+  </div>
+</div>
+
+        
 
          <div className="mt-12 md:mt-20 relative w-full max-w-6xl mx-auto h-96 md:h-128 opacity-40 hover:opacity-60 transition-opacity duration-500">
           <div className="absolute inset-0 bg-gradient-to-r from-primary/20 via-transparent to-accent/20 blur-2xl" />
